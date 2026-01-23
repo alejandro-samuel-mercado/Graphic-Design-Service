@@ -17,25 +17,30 @@ export default function Portfolio() {
   ];
 
   return (
-    <section id="proyectos" className="py-32 bg-black">
+    <section id="proyectos" className="py-20 md:py-32 bg-black">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl font-black text-center mb-20">
-          Trabajos Recientes
+        <h2 className="text-3xl md:text-5xl font-black text-center mb-12 md:mb-24 uppercase tracking-tighter">
+          Trabajos <span className="text-purple-500">Recientes</span>
         </h2>
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid md:grid-cols-3 gap-6 md:gap-10">
           {works.map((w) => (
             <div
               key={w.title}
-              className="group relative h-96 rounded-xl overflow-hidden"
+              className="group relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden border border-white/10"
             >
               <Image
                 src={w.img}
                 alt={w.title}
                 fill
-                className="object-cover group-hover:scale-110 transition"
+                className="object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-black/60 flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
-                <h3 className="text-xl font-bold">{w.title}</h3>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                <span className="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2 transform md:translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                  Proyecto
+                </span>
+                <h3 className="text-2xl font-bold transform md:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  {w.title}
+                </h3>
               </div>
             </div>
           ))}
